@@ -1,66 +1,31 @@
 # Customer Segmentation
 
-A simple Data Science project that segments shopping mall customers into different groups based on their behavior using clustering algorithms (Unsupervised Learning).
+One of my early unsupervised learning projects. I segmented mall customers into groups using clustering, based on age, gender, annual income, and spending score.
 
-## Project Idea
+There are no labels in this data, so the model has to find the groups by itself. That was the main thing I wanted to practice: how clustering works when you do not have a correct answer to check against.
 
-The dataset contains customer information such as age, gender, annual income, and spending score.
+## What I did
 
-Unlike supervised learning problems, there are no predefined labels indicating which segment each customer belongs to. Instead, the model discovers groups of customers with similar characteristics and behaviors on its own.
+- Cleaned and scaled the customer data.
+- Used the Elbow Method to pick a reasonable number of clusters for KMeans.
+- Also tried DBSCAN, which finds dense groups on its own and marks outliers as noise.
+- Compared the two approaches with clustering metrics and plots.
 
-This is the key difference between this project and tasks like fraud detection, where the correct label for each record is already known (Supervised Learning).
+## How to run
 
-## Project Structure
+1. Download `Mall_Customers.csv` from Kaggle and put it in `data/raw/`.
+2. Install the dependencies:
 
-```
-customer-segmentation/
-├── data/
-│   ├── raw/                       # Place Mall_Customers.csv here
-│   └── README.md
-├── src/
-│   ├── data/
-│   │   └── load_data.py           # Data loading
-│   ├── features/
-│   │   └── preprocessing.py       # Data preprocessing & feature scaling
-│   ├── models/
-│   │   └── clustering.py          # KMeans, DBSCAN, evaluation & model saving
-│   ├── visualization/
-│   │   └── eda_plots.py           # Exploratory analysis & cluster visualization
-│   └── utils/
-│       └── config.py              # Paths and project constants
-├── models/                        # Saved models (.pkl)
-├── reports/figures/               # Saved visualizations
-├── main.py                        # Runs the complete pipeline
-└── requirements.txt
+```bash
+pip install -r requirements.txt
 ```
 
-## How to Run
+3. Run:
 
-1. Download the dataset from Kaggle (see `data/README.md`) and place it in:
-   ```
-   data/raw/Mall_Customers.csv
-   ```
-2. Install the required dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
-3. Run the project:
-   ```
-   python main.py
-   ```
+```bash
+python main.py
+```
 
-## Models Used
+## What I learned
 
-The project uses clustering algorithms from the **scikit-learn** library (not implemented from scratch):
-
-- **KMeans** – Partitions the data into a predefined number of clusters (**K**). The **Elbow Method** is used to help determine an appropriate value for K.
-- **DBSCAN** – Automatically detects clusters based on data density without requiring the number of clusters in advance. It can also identify **outliers** that do not belong to any cluster.
-
-## Evaluation
-
-Since this is an **Unsupervised Learning** problem and no ground truth labels are available, the clustering performance is evaluated using the **Silhouette Score**.
-
-The Silhouette Score ranges from **-1 to 1**:
-- A value close to **1** indicates well-defined and compact clusters.
-- A value around **0** indicates overlapping clusters.
-- A value close to **-1** suggests that many samples may have been assigned to the wrong cluster.
+Choosing K is not automatic. The Elbow Method gives a hint, but at the end you also have to look at whether the segments actually make sense for a business, like high income with low spending.
